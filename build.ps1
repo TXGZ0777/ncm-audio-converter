@@ -80,19 +80,54 @@ for ($i = 0; $i -lt $sizes.Count; $i++) {
 foreach ($image in $images) { $bw.Write($image) }
 $bw.Dispose(); $fs.Dispose()
 
-$csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$dotnetCommand = Get-Command dotnet -ErrorAction SilentlyContinue
+$roslynCsc = $null
+$frameworkCsc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
+$frameworkDir = Split-Path -Parent $frameworkCsc
+if ($dotnetCommand) {
+    $bestVersion = $null
+    $bestBase = $null
+    foreach ($line in @(& $dotnetCommand.Source --list-sdks 2>$null)) {
+        if ($line -match '^(\S+)\s+\[(.+)\]$') {
+            $version = [version]$Matches[1]
+            if (($null -eq $bestVersion) -or ($version -gt $bestVersion)) {
+                $bestVersion = $version
+                $bestBase = $Matches[2]
+            }
+        }
+    }
+    if ($bestBase) {
+        $candidate = Join-Path (Join-Path $bestBase $bestVersion.ToString()) 'Roslyn\bincore\csc.dll'
+        if (Test-Path -LiteralPath $candidate) { $roslynCsc = $candidate }
+    }
+}
+if (-not $roslynCsc -and -not (Test-Path -LiteralPath $frameworkCsc)) {
+    throw 'No C# compiler found. Install the .NET SDK or .NET Framework 4.x.'
+}
+if (-not (Test-Path -LiteralPath (Join-Path $frameworkDir 'mscorlib.dll'))) {
+    throw 'The .NET Framework 4.x runtime directory was not found.'
+}
+
 $sources = Get-ChildItem -LiteralPath $src -Filter '*.cs' | Sort-Object Name | ForEach-Object { $_.FullName }
 $output = Join-Path $outDir 'NCM-Audio-Converter.exe'
-$args = @(
-    '/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/debug-', '/codepage:65001',
+$compilerArgs = @(
+    '/nologo', '/noconfig', '/nostdlib+', '/target:winexe', '/platform:x64', '/optimize+', '/deterministic+', '/debug-', '/codepage:65001',
     ('/win32icon:' + (Join-Path $assets 'app.ico')),
     ('/win32manifest:' + (Join-Path $assets 'app.manifest')),
     ('/resource:' + (Join-Path $assets 'ffmpeg.exe.gz') + ',ffmpeg.exe.gz'),
     ('/resource:' + (Join-Path $assets 'libopenh264.dll.gz') + ',libopenh264.dll.gz'),
-    '/reference:System.dll', '/reference:System.Core.dll', '/reference:System.Drawing.dll', '/reference:System.Windows.Forms.dll',
+    ('/reference:' + (Join-Path $frameworkDir 'mscorlib.dll')),
+    ('/reference:' + (Join-Path $frameworkDir 'System.dll')),
+    ('/reference:' + (Join-Path $frameworkDir 'System.Core.dll')),
+    ('/reference:' + (Join-Path $frameworkDir 'System.Drawing.dll')),
+    ('/reference:' + (Join-Path $frameworkDir 'System.Windows.Forms.dll')),
     ('/out:' + $output)
 ) + $sources
-& $csc @args
+if ($roslynCsc) {
+    & $dotnetCommand.Source $roslynCsc @compilerArgs
+} else {
+    & $frameworkCsc @compilerArgs
+}
 if ($LASTEXITCODE -ne 0) { throw "csc failed with exit code $LASTEXITCODE" }
 $item = Get-Item -LiteralPath $output
 "Built: $($item.FullName) ($([math]::Round($item.Length / 1MB, 2)) MB)"

@@ -90,7 +90,7 @@ A.B [Live] (2026).ncm  -> A.B [Live] (2026).mp3 / A.B [Live] (2026).wav
 
 ## 从源码构建
 
-构建只需要 Windows、PowerShell 和 .NET Framework 4.x 自带的 C# 编译器，仓库已包含构建所需资源。
+构建需要 Windows、PowerShell，以及 .NET SDK（优先使用 Roslyn 编译器）或 .NET Framework 4.x 自带的 C# 编译器作为后备。仓库已包含构建所需资源。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
