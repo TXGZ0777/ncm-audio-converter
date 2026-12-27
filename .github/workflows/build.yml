@@ -19,4 +19,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: NCM-Audio-Converter
-          path: outputs/NCM音频转换器.exe
+          path: outputs/NCM-Audio-Converter.exe

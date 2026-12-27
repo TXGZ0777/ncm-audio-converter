@@ -27,10 +27,10 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `NCM音频转换器.exe` | 单文件程序，约 10.25 MB |
-| `NCM音频转换器_v1.0.1_完整包.zip` | 程序、使用说明、第三方许可说明 |
+| `NCM-Audio-Converter.exe` | 单文件程序，约 10.25 MB |
+| `NCM-Audio-Converter_v1.0.1.zip` | 程序、使用说明、第三方许可说明 |
 
-1. 双击运行 `NCM音频转换器.exe`
+1. 双击运行 `NCM-Audio-Converter.exe`
 2. 把 `.ncm` 文件或文件夹拖到窗口虚线框，也可以点击虚线框选择文件
 3. 选择 `MP3 · 320 kbps` 或 `WAV · PCM 16-bit`
 4. 点击“开始转换”
@@ -57,14 +57,14 @@ A.B [Live] (2026).ncm  -> A.B [Live] (2026).mp3 / A.B [Live] (2026).wav
 ## 命令行模式
 
 ```powershell
-.\NCM音频转换器.exe --cli [--mode mp3|wav] [--output 文件夹] [--overwrite] <文件或文件夹> [...]
+.\NCM-Audio-Converter.exe --cli [--mode mp3|wav] [--output 文件夹] [--overwrite] <文件或文件夹> [...]
 ```
 
 示例：
 
 ```powershell
-.\NCM音频转换器.exe --cli --mode mp3 .\music
-.\NCM音频转换器.exe --cli --mode wav --output .\converted .\song.ncm
+.\NCM-Audio-Converter.exe --cli --mode mp3 .\music
+.\NCM-Audio-Converter.exe --cli --mode wav --output .\converted .\song.ncm
 ```
 
 - `--mode mp3`：输出 MP3（默认）
@@ -72,7 +72,7 @@ A.B [Live] (2026).ncm  -> A.B [Live] (2026).mp3 / A.B [Live] (2026).wav
 - `--output`：指定输出文件夹；默认写到每个 NCM 所在文件夹
 - `--overwrite`：覆盖已存在的同名输出；默认跳过
 
-把 NCM 文件直接拖到 `NCM音频转换器.exe` 图标上，会打开界面并自动加入列表。
+把 NCM 文件直接拖到 `NCM-Audio-Converter.exe` 图标上，会打开界面并自动加入列表。
 
 ## 系统要求
 
@@ -99,7 +99,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
 输出文件：
 
 ```text
-outputs\NCM音频转换器.exe
+outputs\NCM-Audio-Converter.exe
 ```
 
 项目结构：

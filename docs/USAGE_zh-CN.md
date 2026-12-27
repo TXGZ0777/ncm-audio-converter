@@ -6,14 +6,14 @@
 
 ## 快速使用
 
-1. 双击运行 `NCM音频转换器.exe`。
+1. 双击运行 `NCM-Audio-Converter.exe`。
 2. 把一个或多个 `.ncm` 文件拖到窗口的虚线框里，也可以直接拖入文件夹（会查找其中的 `.ncm` 文件）。也可以点击虚线框，用文件选择窗口添加。
 3. 在“输出格式”中选择：
    - `MP3 · 320 kbps`
    - `WAV · PCM 16-bit`
 4. 点击“开始转换”。转换完成后，可以在窗口里查看每个文件的状态，或点击“打开输出位置”。
 
-小技巧：把一个或多个 `.ncm` 文件直接拖到 `NCM音频转换器.exe` 的图标上，程序会打开窗口并自动把它们加入列表。
+小技巧：把一个或多个 `.ncm` 文件直接拖到 `NCM-Audio-Converter.exe` 的图标上，程序会打开窗口并自动把它们加入列表。
 
 ## 输出位置和文件名
 
@@ -51,7 +51,7 @@ A.B [Live] (2026).ncm    -> A.B [Live] (2026).mp3 / A.B [Live] (2026).wav
 ## 命令行模式
 
 ```powershell
-NCM音频转换器.exe --cli [--mode mp3|wav] [--output 文件夹] [--overwrite] <文件或文件夹> [...]
+NCM-Audio-Converter.exe --cli [--mode mp3|wav] [--output 文件夹] [--overwrite] <文件或文件夹> [...]
 ```
 
 ## 运行环境与隐私

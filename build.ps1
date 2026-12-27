@@ -82,9 +82,9 @@ $bw.Dispose(); $fs.Dispose()
 
 $csc = 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $sources = Get-ChildItem -LiteralPath $src -Filter '*.cs' | Sort-Object Name | ForEach-Object { $_.FullName }
-$output = Join-Path $outDir 'NCM音频转换器.exe'
+$output = Join-Path $outDir 'NCM-Audio-Converter.exe'
 $args = @(
-    '/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/debug-',
+    '/nologo', '/target:winexe', '/platform:x64', '/optimize+', '/debug-', '/codepage:65001',
     ('/win32icon:' + (Join-Path $assets 'app.ico')),
     ('/win32manifest:' + (Join-Path $assets 'app.manifest')),
     ('/resource:' + (Join-Path $assets 'ffmpeg.exe.gz') + ',ffmpeg.exe.gz'),
@@ -96,7 +96,3 @@ $args = @(
 if ($LASTEXITCODE -ne 0) { throw "csc failed with exit code $LASTEXITCODE" }
 $item = Get-Item -LiteralPath $output
 "Built: $($item.FullName) ($([math]::Round($item.Length / 1MB, 2)) MB)"
-
-
-
-
