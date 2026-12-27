@@ -6,6 +6,7 @@ $projectRoot = $PSScriptRoot
 $assets = Join-Path $projectRoot 'assets'
 $src = Join-Path $projectRoot 'src'
 $outDir = Join-Path $projectRoot 'outputs'
+New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 Add-Type -AssemblyName System.Drawing
 function New-RoundedPath([System.Drawing.RectangleF]$rect, [single]$radius) {
